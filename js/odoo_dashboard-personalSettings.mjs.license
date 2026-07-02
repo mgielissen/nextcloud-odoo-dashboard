@@ -1,0 +1,7 @@
+SPDX-License-Identifier: AGPL-3.0-or-later
+SPDX-FileCopyrightText: Openworx <info@openworx.nl>
+
+This file is generated from multiple sources. Included packages:
+- odoo_dashboard
+	- version: 1.2.0
+	- license: AGPL-3.0-or-later

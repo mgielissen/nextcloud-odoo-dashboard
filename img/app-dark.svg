@@ -1,0 +1,12 @@
+<!-- SPDX-FileCopyrightText: 2026 Openworx <info@openworx.nl> -->
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <!-- "odoo" wordmark, dark variant for settings sections and widgets -->
+  <g fill="#000000" fill-rule="evenodd">
+    <path d="M5.4 16.8a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4Zm0 2.3a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8Z"/>
+    <path d="M13.8 16.8a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4Zm0 2.3a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8Z"/>
+    <rect x="15.7" y="9.5" width="2.3" height="15.7" rx="1.15"/>
+    <path d="M22.2 16.8a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4Zm0 2.3a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8Z"/>
+    <path d="M30.6 16.8a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4Zm0 2.3a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8Z"/>
+  </g>
+</svg>

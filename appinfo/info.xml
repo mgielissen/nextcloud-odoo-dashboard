@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<!--
+  - SPDX-FileCopyrightText: 2026 Openworx <info@openworx.nl>
+  - SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
+	<id>odoo_dashboard</id>
+	<name>Odoo Dashboard</name>
+	<summary>See your Odoo data at a glance in Nextcloud</summary>
+	<description><![CDATA[
+Shows a dashboard of your **Odoo Community Edition (18/19)** right inside Nextcloud:
+sales (quotations & orders), CRM pipeline (leads & opportunities), outstanding invoices,
+open activities, calendar, projects/tasks, timesheets, purchasing, inventory transfers
+and helpdesk tickets.
+
+The connection uses the external Odoo user API (JSON-RPC) and is **fully personal**
+(like Nextcloud Mail): every Nextcloud user connects their own Odoo server with their
+own account and API key, and therefore sees their **own** data ("my leads",
+"my activities", "my calendar"). Users on the same Nextcloud can point to different
+Odoo servers — or none at all.
+
+Users pick their panels from a gallery of ready-made presets; a panel is only offered
+when the Odoo module is installed **and** the account actually has access, so the app
+also works on a bare Community Edition. Power users can build custom panels on any
+Odoo model. Next to the dashboard page there are widgets for the Nextcloud home
+dashboard.
+	]]></description>
+	<version>1.2.0</version>
+	<licence>agpl</licence>
+	<author mail="info@openworx.nl">Openworx</author>
+	<namespace>OdooDashboard</namespace>
+	<category>integration</category>
+	<category>dashboard</category>
+	<bugs>https://example.com/odoo_dashboard/issues</bugs>
+	<dependencies>
+		<php min-version="8.1" max-version="8.5"/>
+		<nextcloud min-version="31" max-version="34"/>
+	</dependencies>
+	<navigations>
+		<navigation>
+			<name>Odoo Dashboard</name>
+			<route>odoo_dashboard.page.index</route>
+			<icon>app.svg</icon>
+			<order>6</order>
+		</navigation>
+	</navigations>
+	<settings>
+		<personal>OCA\OdooDashboard\Settings\PersonalSettings</personal>
+		<personal-section>OCA\OdooDashboard\Settings\PersonalSection</personal-section>
+	</settings>
+</info>
