@@ -32,7 +32,9 @@ dashboard.
 	<namespace>OdooDashboard</namespace>
 	<category>integration</category>
 	<category>dashboard</category>
-	<bugs>https://example.com/odoo_dashboard/issues</bugs>
+	<bugs>https://github.com/mgielissen/nextcloud-odoo-dashboard/issues</bugs>
+	<repository>https://github.com/mgielissen/nextcloud-odoo-dashboard</repository>
+	<screenshot>https://raw.githubusercontent.com/mgielissen/nextcloud-odoo-dashboard/main/screenshots/dashboard.png</screenshot>
 	<dependencies>
 		<php min-version="8.1" max-version="8.5"/>
 		<nextcloud min-version="31" max-version="34"/>

@@ -4,6 +4,8 @@ See your Odoo data at a glance, right inside Nextcloud: sales, CRM pipeline,
 invoices, activities, calendar, projects, timesheets, purchasing, inventory
 and helpdesk.
 
+![Odoo Dashboard for Nextcloud](screenshots/dashboard.png)
+
 ## Features
 
 - **Personal connection** (like Nextcloud Mail): every user connects their own
