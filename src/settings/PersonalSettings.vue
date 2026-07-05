@@ -10,19 +10,19 @@
 		</p>
 
 		<div class="field">
-			<NcTextField v-model:value="url" :label="t('odoo_dashboard', 'Odoo server URL (e.g. https://odoo.company.com)')" />
+			<NcTextField v-model="url" :label="t('odoo_dashboard', 'Odoo server URL (e.g. https://odoo.company.com)')" />
 		</div>
 		<div class="field">
-			<NcTextField v-model:value="db" :label="t('odoo_dashboard', 'Database name')" />
+			<NcTextField v-model="db" :label="t('odoo_dashboard', 'Database name')" />
 			<p class="hint">
 				{{ t('odoo_dashboard', 'Not sure about the database name? Ask your Odoo administrator; it is often the company name.') }}
 			</p>
 		</div>
 		<div class="field">
-			<NcTextField v-model:value="login" :label="t('odoo_dashboard', 'Odoo login (email address)')" />
+			<NcTextField v-model="login" :label="t('odoo_dashboard', 'Odoo login (email address)')" />
 		</div>
 		<div class="field">
-			<NcPasswordField v-model:value="apiKey" :label="keyLabel" />
+			<NcPasswordField v-model="apiKey" :label="keyLabel" />
 			<p class="hint">
 				{{ t('odoo_dashboard', 'Create a key in Odoo via Preferences → Account Security → New API Key. (In the demo environment your password works too.)') }}
 			</p>

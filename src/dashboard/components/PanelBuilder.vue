@@ -9,7 +9,7 @@
 
 			<div class="builder__row">
 				<div class="builder__grow">
-					<NcTextField v-model:value="title" :label="t('odoo_dashboard', 'Title')" />
+					<NcTextField v-model="title" :label="t('odoo_dashboard', 'Title')" />
 				</div>
 				<div class="builder__icons">
 					<span class="builder__label">{{ t('odoo_dashboard', 'Icon') }}</span>
