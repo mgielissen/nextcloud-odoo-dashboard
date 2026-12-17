@@ -26,7 +26,7 @@ also works on a bare Community Edition. Power users can build custom panels on a
 Odoo model. Next to the dashboard page there are widgets for the Nextcloud home
 dashboard.
 	]]></description>
-	<version>1.2.1</version>
+	<version>1.3.0</version>
 	<licence>agpl</licence>
 	<author mail="info@openworx.nl">Openworx</author>
 	<namespace>OdooDashboard</namespace>
@@ -37,7 +37,7 @@ dashboard.
 	<screenshot>https://raw.githubusercontent.com/mgielissen/nextcloud-odoo-dashboard/main/screenshots/dashboard.png</screenshot>
 	<dependencies>
 		<php min-version="8.1" max-version="8.5"/>
-		<nextcloud min-version="31" max-version="34"/>
+		<nextcloud min-version="32" max-version="35"/>
 	</dependencies>
 	<navigations>
 		<navigation>

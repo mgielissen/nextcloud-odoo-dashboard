@@ -9,10 +9,10 @@ namespace OCA\OdooDashboard\Service;
 
 use OCA\OdooDashboard\AppInfo\Application;
 use OCA\OdooDashboard\Service\Exception\OdooNotConfiguredException;
+use OCP\Config\IUserConfig;
 use OCP\IAppConfig;
 use OCP\ICache;
 use OCP\ICacheFactory;
-use OCP\IConfig;
 use OCP\Security\ICredentialsManager;
 use Psr\Log\LoggerInterface;
 
@@ -21,7 +21,7 @@ use Psr\Log\LoggerInterface;
  * configures their own server URL, database, login and API key. Users on
  * the same Nextcloud can therefore point to different Odoo servers — or none.
  *
- * - URL/database/login: per user (IConfig user values).
+ * - URL/database/login: per user (IUserConfig).
  * - API key: per user, stored encrypted (ICredentialsManager).
  * - Legacy: an odoo_url/odoo_db set centrally before v1.2 (app config) acts
  *   as a silent fallback as long as the user has not set their own URL yet,
@@ -34,7 +34,7 @@ class ConnectionService {
 
 	public function __construct(
 		private IAppConfig $appConfig,
-		private IConfig $config,
+		private IUserConfig $userConfig,
 		private ICredentialsManager $credentialManager,
 		private OdooClient $client,
 		ICacheFactory $cacheFactory,
@@ -53,9 +53,9 @@ class ConnectionService {
 		$login = '';
 		$hasKey = false;
 		if ($userId !== null) {
-			$url = rtrim($this->config->getUserValue($userId, Application::APP_ID, 'odoo_url', ''), '/');
-			$db = $this->config->getUserValue($userId, Application::APP_ID, 'odoo_db', '');
-			$login = $this->config->getUserValue($userId, Application::APP_ID, 'odoo_login', '');
+			$url = rtrim($this->userConfig->getValueString($userId, Application::APP_ID, 'odoo_url', ''), '/');
+			$db = $this->userConfig->getValueString($userId, Application::APP_ID, 'odoo_db', '');
+			$login = $this->userConfig->getValueString($userId, Application::APP_ID, 'odoo_login', '');
 			$stored = $this->credentialManager->retrieve($userId, self::CRED_API_KEY);
 			$hasKey = is_string($stored) && $stored !== '';
 		}
@@ -76,9 +76,9 @@ class ConnectionService {
 		if ($userId === null) {
 			return;
 		}
-		$this->config->setUserValue($userId, Application::APP_ID, 'odoo_url', rtrim(trim($url), '/'));
-		$this->config->setUserValue($userId, Application::APP_ID, 'odoo_db', trim($db));
-		$this->config->setUserValue($userId, Application::APP_ID, 'odoo_login', trim($login));
+		$this->userConfig->setValueString($userId, Application::APP_ID, 'odoo_url', rtrim(trim($url), '/'));
+		$this->userConfig->setValueString($userId, Application::APP_ID, 'odoo_db', trim($db));
+		$this->userConfig->setValueString($userId, Application::APP_ID, 'odoo_login', trim($login));
 		if ($apiKey !== null && $apiKey !== '') {
 			$this->credentialManager->store($userId, self::CRED_API_KEY, $apiKey);
 		}
@@ -87,7 +87,7 @@ class ConnectionService {
 
 	public function clearPersonalConfig(string $userId): void {
 		foreach (['odoo_url', 'odoo_db', 'odoo_login'] as $key) {
-			$this->config->deleteUserValue($userId, Application::APP_ID, $key);
+			$this->userConfig->deleteUserConfig($userId, Application::APP_ID, $key);
 		}
 		$this->credentialManager->delete($userId, self::CRED_API_KEY);
 		$this->cache->clear();
