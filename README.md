@@ -27,7 +27,7 @@ and helpdesk.
 | | |
 |---|---|
 | Nextcloud | 32 – 35 |
-| Odoo | 18.0 and 19.0 Community Edition (Enterprise should work, untested) |
+| Odoo | 18.0, 19.0 and 20.0 Edition|
 
 ## Installation
 
