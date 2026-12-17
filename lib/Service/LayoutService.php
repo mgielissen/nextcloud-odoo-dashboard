@@ -8,7 +8,7 @@ declare(strict_types=1);
 namespace OCA\OdooDashboard\Service;
 
 use OCA\OdooDashboard\AppInfo\Application;
-use OCP\IConfig;
+use OCP\Config\IUserConfig;
 
 /**
  * Stores each user's personal dashboard layout as JSON:
@@ -16,7 +16,7 @@ use OCP\IConfig;
  */
 class LayoutService {
 	public function __construct(
-		private IConfig $config,
+		private IUserConfig $userConfig,
 	) {
 	}
 
@@ -25,7 +25,7 @@ class LayoutService {
 		if ($userId === null) {
 			return null;
 		}
-		$json = $this->config->getUserValue($userId, Application::APP_ID, 'layout', '');
+		$json = $this->userConfig->getValueString($userId, Application::APP_ID, 'layout', '');
 		if ($json === '') {
 			return null;
 		}
@@ -40,13 +40,13 @@ class LayoutService {
 		if ($userId === null) {
 			return;
 		}
-		$this->config->setUserValue($userId, Application::APP_ID, 'layout', json_encode(['items' => $items]));
+		$this->userConfig->setValueString($userId, Application::APP_ID, 'layout', json_encode(['items' => $items], JSON_THROW_ON_ERROR));
 	}
 
 	public function reset(?string $userId): void {
 		if ($userId === null) {
 			return;
 		}
-		$this->config->deleteUserValue($userId, Application::APP_ID, 'layout');
+		$this->userConfig->deleteUserConfig($userId, Application::APP_ID, 'layout');
 	}
 }
